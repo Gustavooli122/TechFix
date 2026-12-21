@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Assistência técnica especializada em celulares, notebooks, consoles e eletrônicos. Diagnóstico gratuito, serviço com garantia e atendimento rápido.">
+  <title>TechFix Assistência | Seu aparelho em boas mãos</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              blue: '#2563eb',
+              cyan: '#06b6d4',
+              dark: '#0f172a',
+              green: '#22c55e'
+            }
+          },
+          boxShadow: {
+            glow: '0 0 45px rgba(37, 99, 235, .22)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root { color-scheme: dark; }
+    html { scroll-padding-top: 88px; }
+    body { font-family: 'Inter', sans-serif; background: #0f172a; }
+    .gradient-text {
+      background: linear-gradient(100deg, #60a5fa 5%, #22d3ee 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-grid {
+      background-image: linear-gradient(rgba(148,163,184,.055) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(148,163,184,.055) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 92%);
+    }
+    .glass {
+      background: rgba(15, 23, 42, .72);
+      border: 1px solid rgba(148, 163, 184, .16);
+      backdrop-filter: blur(16px);
+    }
+    .service-card { transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .service-card:hover { transform: translateY(-5px); border-color: rgba(34,211,238,.45); background: rgba(30,41,59,.9); }
+    .faq-content { max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s ease; }
+    .faq-item.active .faq-content { max-height: 220px; padding-bottom: 1.15rem; }
+    .faq-item.active .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform .25s ease; }
+    .whatsapp-pulse { animation: pulse-ring 2.2s infinite; }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(34,197,94,.48); }
+      70% { box-shadow: 0 0 0 14px rgba(34,197,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+    }
+    .fade-up { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    ::selection { background: rgba(6,182,212,.35); color: white; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      .fade-up { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body class="overflow-x-hidden text-slate-100 antialiased">
+  <!--
+    PERSONALIZAÇÃO RÁPIDA:
+    1) Nome da loja: procure por "TechFix Assistência" e substitua pelo nome do cliente.
+    2) WhatsApp: altere a constante WHATSAPP_NUMBER no script no final do arquivo.
+       Use DDI + DDD + número, somente dígitos. Exemplo: 5511999999999.
+    3) Endereço: procure por "Av. Central, 450" no rodapé e substitua pelo endereço real.
+    4) Mapa: substitua o src do iframe do Google Maps pelo embed da localização real.
+    5) Depoimentos, garantias e números: use somente informações verdadeiras da assistência.
+  -->
+
+  <!-- Header -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/85 backdrop-blur-xl">
+    <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-8">
+      <a href="#inicio" class="flex items-center gap-3" aria-label="TechFix Assistência - início">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 shadow-lg shadow-blue-500/20">
+          <i data-lucide="cpu" class="h-6 w-6 text-white"></i>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-base font-extrabold tracking-tight text-white">TechFix<span class="text-cyan-400">.</span></span>
+          <span class="block text-[10px] font-semibold uppercase tracking-[.18em] text-slate-400">Assistência técnica</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-7 lg:flex" aria-label="Navegação principal">
+        <a class="text-sm font-medium text-slate-300 transition hover:text-cyan-300" href="#servicos">Serviços</a>
+        <a class="text-sm font-medium text-slate-300 transition hover:text-cyan-300" href="#diferenciais">Diferenciais</a>
+        <a class="text-sm font-medium text-slate-300 transition hover:text-cyan-300" href="#processo">Como funciona</a>
+        <a class="text-sm font-medium text-slate-300 transition hover:text-cyan-300" href="#avaliacoes">Avaliações</a>
+        <a class="text-sm font-medium text-slate-300 transition hover:text-cyan-300" href="#localizacao">Localização</a>
+      </nav>
+
+      <a data-whatsapp data-message="Olá! Gostaria de um orçamento para meu aparelho."
+         href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20para%20meu%20aparelho."
+         target="_blank" rel="noopener noreferrer"
+         class="hidden items-center gap-2 rounded-full bg-green-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-green-500/20 transition hover:-translate-y-0.5 hover:bg-green-400 sm:inline-flex">
+        <i data-lucide="message-circle" class="h-4 w-4"></i>
+        Orçamento no WhatsApp
+      </a>
+
+      <button id="menu-button" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-white transition hover:bg-white/5 lg:hidden"
+              aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-slate-950 px-5 py-5 lg:hidden">
+      <nav class="mx-auto flex max-w-7xl flex-col gap-1" aria-label="Navegação mobile">
+        <a class="mobile-link rounded-lg px-3 py-3 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-300" href="#servicos">Serviços</a>
+        <a class="mobile-link rounded-lg px-3 py-3 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-300" href="#diferenciais">Diferenciais</a>
+        <a class="mobile-link rounded-lg px-3 py-3 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-300" href="#processo">Como funciona</a>
+        <a class="mobile-link rounded-lg px-3 py-3 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-300" href="#avaliacoes">Avaliações</a>
+        <a class="mobile-link rounded-lg px-3 py-3 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-300" href="#localizacao">Localização</a>
+        <a data-whatsapp data-message="Olá! Gostaria de um orçamento para meu aparelho."
+           href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20para%20meu%20aparelho."
+           target="_blank" rel="noopener noreferrer"
+           class="mt-3 inline-flex items-center justify-center gap-2 rounded-xl bg-green-500 px-5 py-3.5 text-sm font-bold text-slate-950">
+          <i data-lucide="message-circle" class="h-4 w-4"></i> Orçamento no WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="relative isolate overflow-hidden pb-20 pt-32 sm:pb-28 sm:pt-40">
+      <div class="hero-grid absolute inset-0 -z-20"></div>
+      <div class="absolute -right-40 top-16 -z-10 h-[480px] w-[480px] rounded-full bg-blue-600/20 blur-[120px]"></div>
+      <div class="absolute -left-48 bottom-0 -z-10 h-[360px] w-[360px] rounded-full bg-cyan-500/10 blur-[110px]"></div>
+
+      <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-[1.05fr_.95fr] lg:gap-10 lg:px-8">
+        <div class="fade-up">
+          <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-xs font-semibold text-cyan-300">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-70"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-cyan-400"></span>
+            </span>
+            Assistência especializada • Atendimento rápido
+          </div>
+
+          <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.65rem]">
+            Seu aparelho quebrou?
+            <span class="gradient-text">A gente resolve.</span>
+            <span class="block">Com qualidade, agilidade e garantia.</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
+            Do celular ao videogame: diagnóstico gratuito, atendimento transparente e cuidado em cada reparo. Em muitos casos, troca de tela e bateria pode ser feita no mesmo dia.
+          </p>
+
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a data-whatsapp data-message="Olá! Meu aparelho precisa de assistência. Gostaria de fazer um orçamento."
+               href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Meu%20aparelho%20precisa%20de%20assist%C3%AAncia.%20Gostaria%20de%20fazer%20um%20or%C3%A7amento."
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-green-500 px-7 py-4 font-bold text-slate-950 shadow-xl shadow-green-500/20 transition hover:-translate-y-1 hover:bg-green-400">
+              <i data-lucide="message-circle" class="h-5 w-5"></i> Pedir orçamento grátis
+            </a>
+            <a href="#servicos" class="inline-flex min-h-14 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-4 font-semibold text-white transition hover:border-cyan-400/40 hover:bg-white/10">
+              Ver serviços <i data-lucide="arrow-down" class="h-4 w-4"></i>
+            </a>
+          </div>
+
+          <div class="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-7">
+            <div>
+              <div class="flex items-center gap-1.5 text-cyan-300"><i data-lucide="shield-check" class="h-4 w-4"></i><span class="text-sm font-bold">Garantia</span></div>
+              <p class="mt-1 text-xs text-slate-400">Nos serviços realizados</p>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5 text-cyan-300"><i data-lucide="wallet" class="h-4 w-4"></i><span class="text-sm font-bold">Orçamento</span></div>
+              <p class="mt-1 text-xs text-slate-400">Sem compromisso</p>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5 text-cyan-300"><i data-lucide="zap" class="h-4 w-4"></i><span class="text-sm font-bold">Agilidade</span></div>
+              <p class="mt-1 text-xs text-slate-400">Conforme o reparo</p>
+            </div>
+          </div>
+          <p class="mt-4 text-[11px] leading-5 text-slate-500">*Prazos, disponibilidade de peças e condições de garantia são confirmados após avaliação técnica.</p>
+        </div>
+
+        <div class="relative fade-up">
+          <div class="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-600/20 to-cyan-400/10 blur-2xl"></div>
+          <div class="relative overflow-hidden rounded-[2rem] border border-white/15 bg-slate-800 p-2 shadow-2xl shadow-blue-950/50">
+            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=85"
+                 alt="Técnico realizando manutenção em equipamento eletrônico"
+                 class="h-[340px] w-full rounded-[1.5rem] object-cover sm:h-[430px]">
+            <div class="absolute inset-x-5 bottom-5 rounded-2xl border border-white/15 bg-slate-950/85 p-4 backdrop-blur-xl sm:inset-x-7 sm:bottom-7 sm:p-5">
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400/15 text-cyan-300"><i data-lucide="wrench" class="h-5 w-5"></i></span>
+                  <div>
+                    <p class="font-bold text-white">Cuidado técnico de verdade</p>
+                    <p class="mt-1 text-xs text-slate-400">Seu equipamento em boas mãos</p>
+                  </div>
+                </div>
+                <span class="hidden rounded-full border border-green-400/20 bg-green-400/10 px-3 py-1.5 text-xs font-semibold text-green-300 sm:inline-flex">Atendimento próximo</span>
+              </div>
+            </div>
+          </div>
+          <div class="glass absolute -left-5 top-12 hidden items-center gap-3 rounded-2xl p-4 shadow-glow sm:flex">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/20 text-blue-300"><i data-lucide="microscope" class="h-5 w-5"></i></span>
+            <div><p class="text-sm font-bold text-white">Diagnóstico</p><p class="text-xs text-slate-400">Com transparência</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="border-y border-white/5 bg-slate-900/70 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mx-auto mb-12 max-w-2xl text-center fade-up">
+          <span class="text-xs font-bold uppercase tracking-[.22em] text-cyan-400">O que fazemos</span>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Soluções para seus <span class="gradient-text">equipamentos</span></h2>
+          <p class="mt-4 leading-7 text-slate-400">Atendimento especializado para os principais dispositivos do seu dia a dia.</p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="service-card fade-up rounded-2xl border border-white/10 bg-slate-800/60 p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300"><i data-lucide="smartphone" class="h-6 w-6"></i></span>
+            <h3 class="mt-5 text-lg font-bold text-white">Troca de tela e display</h3>
+            <p class="mt-2 min-h-[52px] text-sm leading-6 text-slate-400">Substituição de telas trincadas, touch com falhas e displays danificados.</p>
+            <p class="mt-3 text-xs font-medium text-cyan-300">iPhone • Samsung • Motorola • Xiaomi</p>
+            <a data-service="Troca de tela e display" href="#" class="service-whatsapp mt-6 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-cyan-300">Solicitar orçamento <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+          </article>
+
+          <article class="service-card fade-up rounded-2xl border border-white/10 bg-slate-800/60 p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300"><i data-lucide="battery-charging" class="h-6 w-6"></i></span>
+            <h3 class="mt-5 text-lg font-bold text-white">Troca de bateria</h3>
+            <p class="mt-2 min-h-[52px] text-sm leading-6 text-slate-400">Bateria com pouca duração, desligamentos inesperados ou falhas de carga.</p>
+            <p class="mt-3 text-xs font-medium text-cyan-300">Mais autonomia para sua rotina</p>
+            <a data-service="Troca de bateria" href="#" class="service-whatsapp mt-6 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-cyan-300">Solicitar orçamento <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+          </article>
+
+          <article class="service-card fade-up rounded-2xl border border-white/10 bg-slate-800/60 p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300"><i data-lucide="droplets" class="h-6 w-6"></i></span>
+            <h3 class="mt-5 text-lg font-bold text-white">Reparo em placa e oxidação</h3>
+            <p class="mt-2 min-h-[52px] text-sm leading-6 text-slate-400">Análise de falhas eletrônicas e aparelhos que tiveram contato com líquidos.</p>
+            <p class="mt-3 text-xs font-medium text-cyan-300">Diagnóstico especializado</p>
+            <a data-service="Reparo em placa e oxidação" href="#" class="service-whatsapp mt-6 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-cyan-300">Solicitar orçamento <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+          </article>
+
+          <article class="service-card fade-up rounded-2xl border border-white/10 bg-slate-800/60 p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300"><i data-lucide="laptop" class="h-6 w-6"></i></span>
+            <h3 class="mt-5 text-lg font-bold text-white">Notebooks e computadores</h3>
+            <p class="mt-2 min-h-[52px] text-sm leading-6 text-slate-400">Formatação, upgrade para SSD, limpeza interna e solução de lentidão.</p>
+            <p class="mt-3 text-xs font-medium text-cyan-300">Manutenção e otimização</p>
+            <a data-service="Manutenção de notebooks e PCs" href="#" class="service-whatsapp mt-6 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-cyan-300">Solicitar orçamento <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+          </article>
+
+          <article class="service-card fade-up rounded-2xl border border-white/10 bg-slate-800/60 p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300"><i data-lucide="gamepad-2" class="h-6 w-6"></i></span>
+            <h3 class="mt-5 text-lg font-bold text-white">Conserto de consoles</h3>
+            <p class="mt-2 min-h-[52px] text-sm leading-6 text-slate-400">Manutenção e diagnóstico para videogames e controles.</p>
+            <p class="mt-3 text-xs font-medium text-cyan-300">PlayStation • Xbox • Nintendo</p>
+            <a data-service="Conserto de consoles" href="#" class="service-whatsapp mt-6 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-cyan-300">Solicitar orçamento <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+          </article>
+
+          <article class="service-card fade-up rounded-2xl border border-white/10 bg-slate-800/60 p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300"><i data-lucide="headphones" class="h-6 w-6"></i></span>
+            <h3 class="mt-5 text-lg font-bold text-white">Acessórios e películas</h3>
+            <p class="mt-2 min-h-[52px] text-sm leading-6 text-slate-400">Proteção e praticidade com acessórios para o seu dispositivo.</p>
+            <p class="mt-3 text-xs font-medium text-cyan-300">Consulte modelos disponíveis</p>
+            <a data-service="Acessórios e películas" href="#" class="service-whatsapp mt-6 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-cyan-300">Solicitar orçamento <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pré-orçamento -->
+    <section id="orcamento" class="relative overflow-hidden py-20 sm:py-24">
+      <div class="absolute -right-40 top-10 h-96 w-96 rounded-full bg-cyan-500/10 blur-[100px]"></div>
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:px-8">
+        <div class="fade-up">
+          <span class="text-xs font-bold uppercase tracking-[.22em] text-cyan-400">Comece por aqui</span>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Conte o que aconteceu com seu <span class="gradient-text">aparelho.</span></h2>
+          <p class="mt-5 max-w-lg leading-7 text-slate-400">Preencha os dados básicos e envie pelo WhatsApp. Nossa equipe conversa com você para entender o caso e orientar os próximos passos.</p>
+          <div class="mt-8 space-y-4">
+            <div class="flex items-center gap-3 text-sm text-slate-300"><span class="flex h-9 w-9 items-center justify-center rounded-lg bg-green-500/10 text-green-400"><i data-lucide="message-circle" class="h-4 w-4"></i></span> Atendimento direto pelo WhatsApp</div>
+            <div class="flex items-center gap-3 text-sm text-slate-300"><span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/10 text-blue-300"><i data-lucide="clipboard-check" class="h-4 w-4"></i></span> Sem compromisso para solicitar avaliação</div>
+            <div class="flex items-center gap-3 text-sm text-slate-300"><span class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-300"><i data-lucide="lock" class="h-4 w-4"></i></span> Você aprova o serviço antes do reparo</div>
+          </div>
+        </div>
+
+        <form id="quote-form" class="glass relative rounded-3xl p-6 shadow-2xl shadow-black/20 sm:p-8">
+          <div class="mb-7">
+            <p class="text-xs font-bold uppercase tracking-[.2em] text-cyan-400">Pré-orçamento</p>
+            <h3 class="mt-2 text-2xl font-bold text-white">Vamos identificar o problema</h3>
+            <p class="mt-2 text-sm text-slate-400">Leva menos de um minuto.</p>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <label for="device-type" class="mb-2 block text-sm font-semibold text-slate-200">1. Tipo de aparelho</label>
+              <select id="device-type" required class="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3.5 text-sm text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/10">
+                <option value="">Selecione o aparelho</option>
+                <option>Celular</option><option>Notebook</option><option>Console</option><option>Tablet</option>
+              </select>
+            </div>
+            <div>
+              <label for="device-model" class="mb-2 block text-sm font-semibold text-slate-200">2. Marca e modelo</label>
+              <input id="device-model" type="text" required maxlength="80" placeholder="Ex.: iPhone 13, Dell Inspiron, PS5"
+                     class="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/10">
+            </div>
+            <div>
+              <label for="device-problem" class="mb-2 block text-sm font-semibold text-slate-200">3. Qual é o problema?</label>
+              <select id="device-problem" required class="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3.5 text-sm text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/10">
+                <option value="">Selecione o problema</option>
+                <option>Tela quebrada ou com defeito</option><option>Bateria com pouca duração</option><option>Não liga</option><option>Molhou ou teve contato com líquido</option><option>Lentidão ou travamentos</option><option>Outro problema</option>
+              </select>
+            </div>
+            <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-green-500 px-6 py-4 font-bold text-slate-950 shadow-lg shadow-green-500/15 transition hover:-translate-y-0.5 hover:bg-green-400">
+              <i data-lucide="send" class="h-5 w-5"></i> Enviar para o WhatsApp
+            </button>
+            <p class="text-center text-xs leading-5 text-slate-500">O envio abre uma conversa no WhatsApp. O orçamento final depende da avaliação do equipamento.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section id="diferenciais" class="border-y border-white/5 bg-slate-900/70 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mx-auto mb-12 max-w-2xl text-center fade-up">
+          <span class="text-xs font-bold uppercase tracking-[.22em] text-cyan-400">Por que a TechFix?</span>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Transparência em cada <span class="gradient-text">etapa.</span></h2>
+          <p class="mt-4 leading-7 text-slate-400">Mais do que consertar, queremos que você tenha segurança para decidir.</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="fade-up rounded-2xl border border-white/10 bg-slate-800/50 p-6">
+            <i data-lucide="search-check" class="h-8 w-8 text-cyan-300"></i>
+            <h3 class="mt-5 font-bold text-white">Diagnóstico claro</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-400">Avaliamos o equipamento e explicamos o problema antes de qualquer reparo.</p>
+          </div>
+          <div class="fade-up rounded-2xl border border-white/10 bg-slate-800/50 p-6">
+            <i data-lucide="badge-check" class="h-8 w-8 text-cyan-300"></i>
+            <h3 class="mt-5 font-bold text-white">Peças de qualidade</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-400">Apresentamos as opções de peças e alinhamos as condições com você.</p>
+          </div>
+          <div class="fade-up rounded-2xl border border-white/10 bg-slate-800/50 p-6">
+            <i data-lucide="wrench" class="h-8 w-8 text-cyan-300"></i>
+            <h3 class="mt-5 font-bold text-white">Equipe especializada</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-400">Atendimento técnico cuidadoso, com procedimentos adequados a cada aparelho.</p>
+          </div>
+          <div class="fade-up rounded-2xl border border-white/10 bg-slate-800/50 p-6">
+            <i data-lucide="shield-check" class="h-8 w-8 text-cyan-300"></i>
+            <h3 class="mt-5 font-bold text-white">Garantia no serviço</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-400">As condições e o prazo de garantia são informados de forma clara no atendimento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section id="processo" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mx-auto mb-12 max-w-2xl text-center fade-up">
+          <span class="text-xs font-bold uppercase tracking-[.22em] text-cyan-400">Simples e transparente</span>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Como funciona o <span class="gradient-text">atendimento?</span></h2>
+        </div>
+        <div class="grid gap-8 md:grid-cols-3">
+          <div class="fade-up relative text-center">
+            <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-500/10 text-xl font-extrabold text-blue-300">01</span>
+            <h3 class="mt-5 text-lg font-bold text-white">Fale com a gente</h3>
+            <p class="mx-auto mt-2 max-w-xs text-sm leading-6 text-slate-400">Conte pelo WhatsApp qual aparelho você tem e o que está acontecendo.</p>
+          </div>
+          <div class="fade-up relative text-center">
+            <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-500/10 text-xl font-extrabold text-cyan-300">02</span>
+            <h3 class="mt-5 text-lg font-bold text-white">Avaliação e orçamento</h3>
+            <p class="mx-auto mt-2 max-w-xs text-sm leading-6 text-slate-400">Com o equipamento em mãos, avaliamos e apresentamos o orçamento.</p>
+          </div>
+          <div class="fade-up relative text-center">
+            <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-green-400/20 bg-green-500/10 text-xl font-extrabold text-green-300">03</span>
+            <h3 class="mt-5 text-lg font-bold text-white">Você aprova, nós resolvemos</h3>
+            <p class="mx-auto mt-2 max-w-xs text-sm leading-6 text-slate-400">O reparo começa após sua aprovação. Depois, avisamos quando estiver pronto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avaliações -->
+    <section id="avaliacoes" class="border-y border-white/5 bg-slate-900/70 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mx-auto mb-12 max-w-2xl text-center fade-up">
+          <span class="text-xs font-bold uppercase tracking-[.22em] text-cyan-400">Experiência de atendimento</span>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Quem confia, <span class="gradient-text">recomenda.</span></h2>
+          <p class="mt-4 text-sm leading-6 text-slate-400">Exemplos de layout para avaliações. Substitua por depoimentos reais e autorizados dos clientes.</p>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+          <article class="fade-up rounded-2xl border border-white/10 bg-slate-800/60 p-6">
+            <div class="flex gap-1 text-amber-400" aria-label="5 de 5 estrelas"><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i></div>
+            <p class="mt-4 leading-7 text-slate-300">“Atendimento muito atencioso. Explicaram o que precisava ser feito e me passaram o orçamento antes do serviço.”</p>
+            <div class="mt-6 flex items-center gap-3 border-t border-white/10 pt-5"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500/20 font-bold text-blue-200">MA</span><div><p class="text-sm font-bold text-white">Mariana A.</p><p class="text-xs text-slate-500">Cliente</p></div></div>
+          </article>
+          <article class="fade-up rounded-2xl border border-white/10 bg-slate-800/60 p-6">
+            <div class="flex gap-1 text-amber-400" aria-label="5 de 5 estrelas"><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i></div>
+            <p class="mt-4 leading-7 text-slate-300">“Resolveram o problema do meu notebook e foram muito transparentes durante todo o processo. Recomendo!”</p>
+            <div class="mt-6 flex items-center gap-3 border-t border-white/10 pt-5"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-cyan-500/20 font-bold text-cyan-200">RC</span><div><p class="text-sm font-bold text-white">Rafael C.</p><p class="text-xs text-slate-500">Cliente</p></div></div>
+          </article>
+          <article class="fade-up rounded-2xl border border-white/10 bg-slate-800/60 p-6">
+            <div class="flex gap-1 text-amber-400" aria-label="5 de 5 estrelas"><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i></div>
+            <p class="mt-4 leading-7 text-slate-300">“Gostei da agilidade e da educação no atendimento. Tiraram minhas dúvidas e cumpriram o prazo combinado.”</p>
+            <div class="mt-6 flex items-center gap-3 border-t border-white/10 pt-5"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/20 font-bold text-emerald-200">JP</span><div><p class="text-sm font-bold text-white">João P.</p><p class="text-xs text-slate-500">Cliente</p></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 sm:py-24">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.75fr_1.25fr] lg:px-8">
+        <div class="fade-up">
+          <span class="text-xs font-bold uppercase tracking-[.22em] text-cyan-400">Dúvidas frequentes</span>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Tem alguma <span class="gradient-text">dúvida?</span></h2>
+          <p class="mt-4 leading-7 text-slate-400">Se não encontrar sua resposta aqui, fale diretamente com nossa equipe.</p>
+          <a data-whatsapp data-message="Olá! Tenho uma dúvida sobre assistência técnica."
+             href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20assist%C3%AAncia%20t%C3%A9cnica."
+             target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-2 font-bold text-cyan-300 transition hover:text-cyan-200">Falar com atendente <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+        </div>
+        <div class="space-y-3 fade-up">
+          <div class="faq-item rounded-xl border border-white/10 bg-slate-800/50">
+            <button class="faq-trigger flex w-full items-center justify-between gap-4 p-5 text-left" aria-expanded="false">
+              <span class="font-semibold text-white">Quanto tempo demora o conserto?</span><i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-cyan-300"></i>
+            </button>
+            <div class="faq-content px-5"><p class="text-sm leading-7 text-slate-400">O prazo depende do tipo de defeito, da complexidade do reparo e da disponibilidade de peças. Após a avaliação, informamos uma previsão antes de iniciar o serviço.</p></div>
+          </div>
+          <div class="faq-item rounded-xl border border-white/10 bg-slate-800/50">
+            <button class="faq-trigger flex w-full items-center justify-between gap-4 p-5 text-left" aria-expanded="false">
+              <span class="font-semibold text-white">Posso perder meus dados durante o reparo?</span><i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-cyan-300"></i>
+            </button>
+            <div class="faq-content px-5"><p class="text-sm leading-7 text-slate-400">Nem todo reparo afeta os dados, mas isso depende do defeito e do procedimento necessário. Sempre que possível, recomendamos fazer backup antes de deixar o aparelho. Não há garantia de preservação em todos os casos.</p></div>
+          </div>
+          <div class="faq-item rounded-xl border border-white/10 bg-slate-800/50">
+            <button class="faq-trigger flex w-full items-center justify-between gap-4 p-5 text-left" aria-expanded="false">
+              <span class="font-semibold text-white">Vocês oferecem garantia?</span><i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-cyan-300"></i>
+            </button>
+            <div class="faq-content px-5"><p class="text-sm leading-7 text-slate-400">Sim. O prazo e as condições da garantia variam conforme o serviço e a peça utilizada. Tudo é explicado no orçamento e registrado após o reparo.</p></div>
+          </div>
+          <div class="faq-item rounded-xl border border-white/10 bg-slate-800/50">
+            <button class="faq-trigger flex w-full items-center justify-between gap-4 p-5 text-left" aria-expanded="false">
+              <span class="font-semibold text-white">Preciso agendar um horário?</span><i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-cyan-300"></i>
+            </button>
+            <div class="faq-content px-5"><p class="text-sm leading-7 text-slate-400">Você pode entrar em contato pelo WhatsApp para confirmar o horário de atendimento e verificar se é necessário agendar a avaliação do seu equipamento.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="px-5 pb-20 sm:pb-24">
+      <div class="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-blue-400/20 bg-gradient-to-br from-blue-700/30 via-slate-800 to-cyan-700/20 px-6 py-12 text-center sm:px-12 sm:py-16">
+        <div class="absolute -right-20 -top-32 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl"></div>
+        <div class="relative">
+          <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-cyan-300"><i data-lucide="messages-square" class="h-7 w-7"></i></span>
+          <h2 class="mx-auto mt-6 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Não deixe o problema parar sua rotina.</h2>
+          <p class="mx-auto mt-4 max-w-xl leading-7 text-slate-300">Chame nossa equipe, tire suas dúvidas e solicite uma avaliação para o seu aparelho.</p>
+          <a data-whatsapp data-message="Olá! Gostaria de solicitar uma avaliação para meu aparelho."
+             href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20meu%20aparelho."
+             target="_blank" rel="noopener noreferrer"
+             class="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-green-500 px-7 py-4 font-bold text-slate-950 transition hover:-translate-y-1 hover:bg-green-400"><i data-lucide="message-circle" class="h-5 w-5"></i> Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Localização e rodapé -->
+    <footer id="localizacao" class="border-t border-white/10 bg-slate-950 pt-16">
+      <div class="mx-auto max-w-7xl px-5 pb-12 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-[1fr_1fr_1.2fr]">
+          <div>
+            <a href="#inicio" class="inline-flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500"><i data-lucide="cpu" class="h-6 w-6 text-white"></i></span>
+              <span class="text-lg font-extrabold text-white">TechFix<span class="text-cyan-400">.</span></span>
+            </a>
+            <p class="mt-5 max-w-xs text-sm leading-7 text-slate-400">Assistência técnica especializada para cuidar da tecnologia que faz parte da sua vida.</p>
+            <div class="mt-5 flex gap-3">
+              <a href="#" aria-label="Instagram (adicionar link)" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-slate-400 transition hover:border-cyan-400/40 hover:text-cyan-300"><i data-lucide="instagram" class="h-4 w-4"></i></a>
+              <a href="#" aria-label="Facebook (adicionar link)" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-slate-400 transition hover:border-cyan-400/40 hover:text-cyan-300"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-white">Contato e horário</h3>
+            <div class="mt-5 space-y-4 text-sm text-slate-400">
+              <p class="flex items-start gap-3"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-300"></i><span>Av. Central, 450 — Centro<br>Corumbá - MS, 79300-000</span></p>
+              <p class="flex items-start gap-3"><i data-lucide="clock" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-300"></i><span>Seg a Sex: 08h às 18h<br>Sábado: 08h às 13h</span></p>
+              <p class="flex items-center gap-3"><i data-lucide="message-circle" class="h-4 w-4 text-cyan-300"></i><span>Atendimento pelo WhatsApp</span></p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-white">Encontre nossa loja</h3>
+            <!-- Substitua o src abaixo pelo iframe de incorporação do Google Maps do endereço real. -->
+            <div class="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-slate-900">
+              <iframe title="Mapa ilustrativo da região central de Corumbá"
+                      src="https://www.google.com/maps?q=Centro,Corumb%C3%A1,MS,Brasil&output=embed"
+                      width="100%" height="210" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+          <p>© <span id="current-year"></span> TechFix Assistência. Todos os direitos reservados.</p>
+          <div class="flex gap-5"><a href="#inicio" class="transition hover:text-slate-300">Início</a><a href="#servicos" class="transition hover:text-slate-300">Serviços</a><a href="#faq" class="transition hover:text-slate-300">Dúvidas</a></div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Botão flutuante do WhatsApp -->
+  <a data-whatsapp data-message="Olá! Gostaria de um orçamento para meu aparelho."
+     href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20para%20meu%20aparelho."
+     target="_blank" rel="noopener noreferrer" aria-label="Falar com a TechFix pelo WhatsApp"
+     class="whatsapp-pulse fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-slate-950 shadow-2xl shadow-green-500/30 transition hover:scale-110 hover:bg-green-400 sm:bottom-7 sm:right-7 sm:h-16 sm:w-16">
+    <i data-lucide="message-circle" class="h-7 w-7"></i>
+  </a>
+
+  <script>
+    // ============================================================
+    // CONFIGURAÇÃO: personalize o telefone da assistência aqui.
+    // Formato internacional, apenas números: 55 + DDD + telefone.
+    // Exemplo fictício: const WHATSAPP_NUMBER = "5511999999999";
+    // ============================================================
+    const WHATSAPP_NUMBER = "5500000000000";
+
+    function createWhatsAppUrl(message) {
+      const cleanNumber = WHATSAPP_NUMBER.replace(/\D/g, "");
+      return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    // Atualiza todos os links do WhatsApp com o número configurado acima.
+    document.querySelectorAll("[data-whatsapp]").forEach((link) => {
+      const message = link.dataset.message || "Olá! Gostaria de um orçamento para meu aparelho.";
+      link.href = createWhatsAppUrl(message);
+    });
+
+    // Menu mobile
+    const menuButton = document.getElementById("menu-button");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = !mobileMenu.classList.contains("hidden");
+      mobileMenu.classList.toggle("hidden");
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.innerHTML = isOpen
+        ? '<i data-lucide="menu" class="h-5 w-5"></i>'
+        : '<i data-lucide="x" class="h-5 w-5"></i>';
+      lucide.createIcons();
+    });
+
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.innerHTML = '<i data-lucide="menu" class="h-5 w-5"></i>';
+        lucide.createIcons();
+      });
+    });
+
+    // Links de orçamento em cada card de serviço
+    document.querySelectorAll(".service-whatsapp").forEach((link) => {
+      const service = link.dataset.service;
+      const message = `Olá! Gostaria de um orçamento para o serviço: ${service}.`;
+      link.href = createWhatsAppUrl(message);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+
+    // Simulador de pré-orçamento
+    const quoteForm = document.getElementById("quote-form");
+    quoteForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const deviceType = document.getElementById("device-type").value.trim();
+      const deviceModel = document.getElementById("device-model").value.trim();
+      const deviceProblem = document.getElementById("device-problem").value.trim();
+
+      if (!deviceType || !deviceModel || !deviceProblem) {
+        quoteForm.reportValidity();
+        return;
+      }
+
+      const message = [
+        "Olá! Gostaria de solicitar uma avaliação para meu aparelho.",
+        "",
+        `Tipo de aparelho: ${deviceType}`,
+        `Marca/modelo: ${deviceModel}`,
+        `Problema: ${deviceProblem}`,
+        "",
+        "Poderiam me orientar sobre os próximos passos?"
+      ].join("\n");
+
+      window.open(createWhatsAppUrl(message), "_blank", "noopener,noreferrer");
+    });
+
+    // FAQ accordion: mantém uma resposta aberta por vez.
+    document.querySelectorAll(".faq-trigger").forEach((button) => {
+      button.addEventListener("click", () => {
+        const currentItem = button.closest(".faq-item");
+        const wasActive = currentItem.classList.contains("active");
+
+        document.querySelectorAll(".faq-item").forEach((item) => {
+          item.classList.remove("active");
+          item.querySelector(".faq-trigger").setAttribute("aria-expanded", "false");
+        });
+
+        if (!wasActive) {
+          currentItem.classList.add("active");
+          button.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    // Animação de entrada ao rolar a página.
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".fade-up").forEach((element) => observer.observe(element));
+
+    // Ano automático no rodapé e inicialização dos ícones.
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
